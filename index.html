@@ -751,7 +751,7 @@ const DAYS = [
 
 const CHECKLIST = [
   { id: "chk_esim", title: "대만 eSIM 2인 구매·등록", sub: "5일 무제한/일 2~3GB 추천" },
-  { id: "chk_thsr", title: "12/23(수) 타이중 열차 예매 (갈 때 TRA · 올 때 THSR)", sub: "갈 때 TRA 137 자강호(12:15→14:08) · 올 때 THSR(22:05→23:04)" },
+  { id: "chk_thsr", title: "12/23(수) 타이중 TRA 왕복 열차 (결제 완료 · 역/앱 수령)", sub: "가는 편 137(12:15→14:08) · 오는 편 168(20:21→22:23)" },
   { id: "chk_celavi", title: "12/24(목) 이브 LP바 골라 가기 (3곳 중 택1)", sub: "Quest(융캉제·선착순) · Double Check(동구) · Rare Pleasure(중산)" },
   { id: "chk_hotel", title: "Guide Hotel 12/17 자동결제 확인", sub: "체크인 시 조용한 층 요청" },
   { id: "chk_cash", title: "대만 달러 환전 (1인 약 NT$3,000)", sub: "야시장·아침 노포는 현금 필수, 까르푸/백화점 카드" },
@@ -927,7 +927,7 @@ function renderMemoBox(key, title) {
       </div>
       <textarea class="memo-area" id="area-${key}" placeholder="여기에 가고 싶은 곳, 바꿀 일정, 살 것들을 적어 두세요. (저장 누르면 이 기기 브라우저에 저장됩니다 (실시간 공유는 피클 미니앱))" onchange="saveMemo('${key}')">${escapeHtml(saved)}</textarea>
       <div class="memo-foot">
-        <span class="memo-tip">💡 수정 후 저장을 누르면 두 분 미니앱에 함께 저장됩니다</span>
+        <span class="memo-tip">💡 이 기기 브라우저에 임시 저장됩니다 (함께 보시려면 피클 미니앱을 이용해 주세요)</span>
         <button class="memo-btn" onclick="saveMemo('${key}')">메모 저장</button>
       </div>
     </div>
