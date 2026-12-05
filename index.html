@@ -418,16 +418,16 @@ const DAYS = [
         detail: "2차 하이디라오를 위해 圓環邊蚵仔煎(바삭·촉촉 굴전) 95 · 劉芋仔 타로볼 등 가볍게 에피타이저 위주로!"
       },
       {
-        num: 5, cat: "food", time: "21:00", title: "海底撈火鍋 京站店 (하이디라오 징잔점)",
+        num: 5, cat: "food", time: "22:00", title: "海底撈火鍋 京站店 (하이디라오 징잔점)",
         sub: "매일 11:00–03:00 · 큐 스퀘어 4층 · 하겐다즈 무한리필 (★4.6)",
         transit: "닝샤 야시장에서 도보 9분",
         cost: "2인 NT$1,800~2,400",
         lat: 25.049627, lng: 121.516977,
         url: "https://maps.google.com/?cid=15962383779520217772",
-        detail: "추천: 4구 냄비(마라·버섯탕·토마토탕·물) + 이베리코 항정살·수제 새우완자(반인분 주문 가능) + 수타면 쇼 + 셀프바(NT$50·과일·하겐다즈 무한리필). 숙소 코앞이라 야식 코스로 딱!"
+        detail: "22:30 변검 공연 시간과 딱! 추천: 4구 냄비(마라·버섯탕·토마토탕·물) + 이베리코 항정살·수제 새우완자(반인분 주문 가능) + 수타면 쇼 + 셀프바(NT$50·과일·하겐다즈 무한리필)."
       },
       {
-        num: 6, cat: "move", time: "23:00", title: "숙소 복귀 (Guide Hotel)",
+        num: 6, cat: "move", time: "23:40", title: "숙소 복귀 (Guide Hotel)",
         sub: "하이디라오 징잔점에서 도보 6분",
         transit: "도보 6분",
         cost: "—",
@@ -923,9 +923,9 @@ function renderMemoBox(key, title) {
     <div class="memo-card">
       <div class="memo-head">
         <h3 class="memo-title">${title}</h3>
-        <span class="memo-badge" id="badge-${key}">초대된 두 분 실시간 공유</span>
+        <span class="memo-badge" id="badge-${key}">이 브라우저에 임시 저장</span>
       </div>
-      <textarea class="memo-area" id="area-${key}" placeholder="여기에 가고 싶은 곳, 바꿀 일정, 살 것들을 적어 두세요. (저장 누르면 상대방 화면에도 바로 반영돼요)" onchange="saveMemo('${key}')">${escapeHtml(saved)}</textarea>
+      <textarea class="memo-area" id="area-${key}" placeholder="여기에 가고 싶은 곳, 바꿀 일정, 살 것들을 적어 두세요. (저장 누르면 이 기기 브라우저에 저장됩니다 (실시간 공유는 피클 미니앱))" onchange="saveMemo('${key}')">${escapeHtml(saved)}</textarea>
       <div class="memo-foot">
         <span class="memo-tip">💡 수정 후 저장을 누르면 두 분 미니앱에 함께 저장됩니다</span>
         <button class="memo-btn" onclick="saveMemo('${key}')">메모 저장</button>
@@ -941,7 +941,7 @@ window.saveMemo = function(key) {
   const badge = document.getElementById("badge-" + key);
   if (badge) {
     badge.textContent = "저장됨 ✓";
-    setTimeout(() => { badge.textContent = "초대된 두 분 실시간 공유"; }, 1800);
+    setTimeout(() => { badge.textContent = "이 브라우저에 임시 저장"; }, 1800);
   }
 };
 
