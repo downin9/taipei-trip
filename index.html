@@ -914,14 +914,17 @@ function buildSvgMap(day) {
       { left: p.x + 17, cy: p.y + 4 },
       { left: p.x - 101, cy: p.y + 4 }
     ];
+    const area = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+    let best = null, bestArea = Infinity;
     for (const c of cands) {
       const box = { x: c.left - 2, y: c.cy - 13, w: 88, h: 20 };
       if (box.x < 2 || box.y < 2 || box.x + box.w > W - 2 || box.y + box.h > H - 2) continue;
-      if (pts.some((q, j) => j !== selectedStopIdx && hit(box, pinBox(q)))) continue;
-      labels[selectedStopIdx] = { left: c.left, cy: c.cy, name };
-      break;
+      let overl = 0;
+      pts.forEach((q, j) => { if (j !== selectedStopIdx) overl += area(box, pinBox(q)); });
+      if (overl < bestArea) { bestArea = overl; best = { left: c.left, cy: c.cy, name }; }
+      if (overl === 0) break;
     }
-    if (!labels[selectedStopIdx]) labels[selectedStopIdx] = { left: p.x - 42, cy: p.y + 25, name };
+    labels[selectedStopIdx] = best || { left: p.x - 42, cy: p.y + 25, name };
   }
 
   let labelSvg = "";
