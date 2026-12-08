@@ -858,6 +858,32 @@ function buildSvgMap(day) {
     return { x, y, stop: s };
   });
 
+  // Spread pins that would sit on top of each other at this scale (schematic map)
+  const orig = pts.map(p => ({ x: p.x, y: p.y }));
+  const minSep = 21, maxShift = 13;
+  for (let iter = 0; iter < 40; iter++) {
+    let moved = false;
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        let dx = pts[j].x - pts[i].x, dy = pts[j].y - pts[i].y;
+        let d = Math.hypot(dx, dy);
+        if (d >= minSep) continue;
+        if (d < 0.001) { dx = (i % 2 ? 1 : -1); dy = -1; d = Math.SQRT2; }
+        const push = (minSep - d) / 2 + 0.01;
+        pts[i].x -= (dx / d) * push; pts[i].y -= (dy / d) * push;
+        pts[j].x += (dx / d) * push; pts[j].y += (dy / d) * push;
+        moved = true;
+      }
+    }
+    pts.forEach((p, k) => {
+      const dx = p.x - orig[k].x, dy = p.y - orig[k].y, dd = Math.hypot(dx, dy);
+      if (dd > maxShift) { p.x = orig[k].x + (dx / dd) * maxShift; p.y = orig[k].y + (dy / dd) * maxShift; }
+      p.x = Math.min(Math.max(p.x, 16), W - 16);
+      p.y = Math.min(Math.max(p.y, 16), H - 16);
+    });
+    if (!moved) break;
+  }
+
   // Grid lines
   let grid = "";
   for (let i = 1; i <= 4; i++) {
