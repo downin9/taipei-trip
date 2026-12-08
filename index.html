@@ -875,20 +875,54 @@ function buildSvgMap(day) {
     paths += `<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-dasharray="5,4" opacity="0.85"/>`;
   }
 
-  // Pins
+  // Pins (labels are laid out first so they do not overlap each other or a pin)
+  const pinBox = (p) => ({ x: p.x - 13, y: p.y - 13, w: 26, h: 26 });
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const placed = [];
+  const labels = {};
+  const order = pts.map((p, i) => i).sort((a, b) => (a === selectedStopIdx ? -1 : b === selectedStopIdx ? 1 : 0));
+  order.forEach(idx => {
+    const p = pts[idx];
+    const name = p.stop.title.split("(")[0].trim().slice(0, 12);
+    const cands = [
+      { left: p.x - 42, cy: p.y + 25 },
+      { left: p.x - 42, cy: p.y - 24 },
+      { left: p.x + 17, cy: p.y + 4 },
+      { left: p.x - 101, cy: p.y + 4 },
+      { left: p.x - 42, cy: p.y + 44 },
+      { left: p.x - 42, cy: p.y - 43 }
+    ];
+    for (const c of cands) {
+      const box = { x: c.left - 2, y: c.cy - 13, w: 88, h: 20 };
+      if (box.x < 2 || box.y < 2 || box.x + box.w > W - 2 || box.y + box.h > H - 2) continue;
+      if (pts.some((q, j) => j !== idx && hit(box, pinBox(q)))) continue;
+      if (placed.some(pl => hit(box, pl))) continue;
+      labels[idx] = { left: c.left, cy: c.cy, name };
+      placed.push(box);
+      break;
+    }
+  });
+
+  let labelSvg = "";
+  Object.keys(labels).forEach(k => {
+    const idx = Number(k), l = labels[k], isSel = idx === selectedStopIdx;
+    labelSvg += `
+      <g class="pin-g" onclick="selectStop(${idx})">
+        <rect x="${l.left}" y="${l.cy - 11}" width="84" height="16" rx="4" fill="var(--bg-card)" stroke="${isSel ? "var(--accent)" : "var(--border)"}" stroke-width="${isSel ? 1.2 : 0.8}" opacity="0.95"/>
+        <text x="${l.left + 42}" y="${l.cy + 1}" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="600">${l.name}</text>
+      </g>
+    `;
+  });
+
   let pins = "";
   pts.forEach((p, idx) => {
     const isSel = idx === selectedStopIdx;
     const color = p.stop.cat === "food" ? "var(--accent)" : (p.stop.cat === "move" ? "var(--teal)" : "var(--gold)");
-    const shortName = p.stop.title.split("(")[0].trim().slice(0, 12);
-    const labelY = p.y > H - 45 ? p.y - 18 : p.y + 24;
     pins += `
       <g class="pin-g" onclick="selectStop(${idx})">
         ${isSel ? `<circle class="halo" cx="${p.x}" cy="${p.y}" r="20" fill="${color}" opacity="0.22"/>` : ""}
         <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 13 : 11}" fill="${color}" stroke="#fff" stroke-width="2"/>
         <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">${p.stop.num}</text>
-        <rect x="${p.x - 42}" y="${labelY - 11}" width="84" height="16" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="0.8" opacity="0.92"/>
-        <text x="${p.x}" y="${labelY + 1}" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="600">${shortName}</text>
       </g>
     `;
   });
@@ -899,6 +933,7 @@ function buildSvgMap(day) {
       <text x="14" y="20" fill="var(--text-sub)" font-size="10.5" font-weight="600">${day.regionNote}</text>
       <text x="${W - 18}" y="22" text-anchor="end" fill="var(--text-sub)" font-size="10" font-family="JetBrains Mono, monospace">N ↑</text>
       ${paths}
+      ${labelSvg}
       ${pins}
     </svg>
   `;
