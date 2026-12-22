@@ -362,7 +362,7 @@
     </div>
     <div class="boarding-meta">
       <span><strong>동행</strong> 2인</span>
-      <span><strong>숙소</strong> Guide Hotel Taipei Chongqing (메인역 도보 5분)</span>
+      <span><strong>숙소</strong> 시먼 에어라인 호텔 (西門航棧商旅 · 시먼역 6번 출구 도보 2분)</span>
       <span><strong>교통</strong> 이지카드 + TRA(타이중·허우통)</span>
     </div>
   </header>
@@ -384,18 +384,18 @@ const DAYS = [
     regionNote: "타이베이 서부 (메인역 · 시먼딩 · 다다오청 · 닝샤)",
     stops: [
       {
-        num: 1, cat: "move", time: "13:35", title: "Guide Hotel Taipei Chongqing",
-        sub: "체크인 전 짐 보관 · 메인역 도보 5분",
-        transit: "공항철도 39분 · NT$160/인",
-        cost: "₩479,066 결제 완료",
-        lat: 25.052001, lng: 121.513830,
-        url: "https://maps.google.com/?cid=15143650474084638718",
-        detail: "충칭북로 1단 62호. 15:00 체크인이니 짐만 먼저 맡기고 이동하세요. 체크인 시 조용한 고층 방음 객실 요청 추천. 숙박비는 12/17 네이버페이로 ₩479,066 결제 완료."
+        num: 1, cat: "move", time: "13:35", title: "시먼 에어라인 호텔 (西門航棧商旅)",
+        sub: "체크인 전 짐 보관 · 시먼역 6번 출구 도보 2분",
+        transit: "공항철도 39분 + MRT 1정거장 · NT$160/인",
+        cost: "₩454,544 결제 완료",
+        lat: 25.043161, lng: 121.5080755,
+        url: "https://maps.google.com/?cid=15753982628920106011",
+        detail: "8F., No.144, Sec. 1, Zhonghua Rd. (中華路一段144號8樓, 시먼딩). 15:00 체크인이니 짐만 먼저 맡기고 이동하세요. 디럭스 더블룸 26m² · 퀸베드 · 창문 · 고층 · 금연, 체크인 시 조용한 고층 객실 요청. 숙박비는 12/22 결제 완료."
       },
       {
         num: 2, cat: "food", time: "14:00", title: "正豪季水餃 (하오지 쉐이자오)",
         sub: "월~토 10:30–20:00 · 타이베이 메인역 M3/M5 출구 앞 (★4.3)",
-        transit: "숙소에서 도보 9분 (공항철도→숙소 길목)",
+        transit: "숙소에서 도보 15분 · MRT 1정거장 (시먼→타이베이역)",
         cost: "2인 NT$250~300",
         lat: 25.046235, lng: 121.518899,
         url: "https://maps.google.com/?cid=8703005641083153953",
@@ -422,7 +422,7 @@ const DAYS = [
       {
         num: 5, cat: "food", time: "18:10", title: "닝샤 야시장 (寧夏夜市)",
         sub: "매일 17:00–23:30 · 미식 집중형 야시장",
-        transit: "따다오청에서 택시 11분 (숙소 체크인 후 도보 7분)",
+        transit: "따다오청에서 택시 11분 (숙소에서 도보 20분 · 택시 6분)",
         cost: "2인 NT$500",
         lat: 25.056681, lng: 121.515364,
         url: "https://maps.google.com/?cid=11738230280794280116",
@@ -438,13 +438,13 @@ const DAYS = [
         detail: "22:30 변검 공연 시간과 딱! 추천: 4구 냄비(마라·버섯탕·토마토탕·물) + 이베리코 항정살·수제 새우완자(반인분 주문 가능) + 수타면 쇼 + 셀프바(NT$50·과일·하겐다즈 무한리필)."
       },
       {
-        num: 7, cat: "move", time: "23:40", title: "숙소 복귀 (Guide Hotel)",
-        sub: "하이디라오 징잔점에서 도보 6분",
-        transit: "도보 6분",
+        num: 7, cat: "move", time: "23:40", title: "숙소 복귀 (시먼 에어라인 호텔)",
+        sub: "하이디라오 징잔점에서 도보 15분 · MRT 1정거장",
+        transit: "도보 15분 · MRT 1정거장 (타이베이역→시먼역)",
         cost: "—",
-        lat: 25.052001, lng: 121.513830,
-        url: "https://maps.google.com/?cid=15143650474084638718",
-        detail: "첫날 야식 마무리 후 도보로 편하게 숙소 복귀."
+        lat: 25.043161, lng: 121.5080755,
+        url: "https://maps.google.com/?cid=15753982628920106011",
+        detail: "첫날 야식 마무리 후 MRT 1정거장 또는 도보 15분으로 숙소 복귀."
       }
     ]
   },
@@ -460,7 +460,7 @@ const DAYS = [
       {
         num: 1, cat: "food", time: "07:10", title: "阜杭豆漿 (푸항두장 · 대만 아침식사)",
         sub: "화~일 05:30–12:30 · 대표 대만식 아침",
-        transit: "숙소에서 택시 8분",
+        transit: "숙소에서 택시 9분",
         cost: "2인 NT$240",
         lat: 25.044233, lng: 121.524843,
         url: "https://maps.google.com/?cid=11496230489420672286",
@@ -522,12 +522,12 @@ const DAYS = [
       },
       {
         num: 8, cat: "move", time: "20:21", title: "TRA 168 자강호 3000 → 타이베이 → 숙소 복귀",
-        sub: "19:20 타이중역 복귀 출발(택시 20~25분) → 20:21 臺中 → 22:23 臺北 → 숙소 22:30",
+        sub: "19:20 타이중역 복귀 출발(택시 20~25분) → 20:21 臺中 → 22:23 臺北 → MRT 1정거장 → 숙소 22:35",
         transit: "펑지아에서 택시 20~25분 → 타이중역 · TRA NT$500/인",
         cost: "2인 기차 NT$1,000 (+택시 250~300)",
-        lat: 25.052001, lng: 121.513830,
-        url: "https://maps.google.com/?cid=15143650474084638718",
-        detail: "19:20 타이중역으로 복귀 출발 → 20:21 TRA 168(自強 3000) → 22:23 타이베이역 → 도보 5분 숙소 22:30. (2인 기준 THSR 대비 약 1.6만 원 절약!)"
+        lat: 25.043161, lng: 121.5080755,
+        url: "https://maps.google.com/?cid=15753982628920106011",
+        detail: "19:20 타이중역으로 복귀 출발 → 20:21 TRA 168(自強 3000) → 22:23 타이베이역 → MRT 1정거장(타이베이역→시먼역) + 도보 2분 → 숙소 22:35. (2인 기준 THSR 대비 약 1.6만 원 절약!)"
       }
     ]
   },
@@ -543,7 +543,7 @@ const DAYS = [
       {
         num: 1, cat: "food", time: "08:25", title: "四海豆漿大王 (스하이 또우장 아침)",
         sub: "매일 06:00–20:30 · 현지 직장인 아침 성지",
-        transit: "숙소에서 도보 5분",
+        transit: "숙소에서 MRT 2정거장(시먼→중산) + 도보 4분",
         cost: "2인 NT$200",
         lat: 25.050362, lng: 121.519844,
         url: "https://maps.google.com/?cid=17232148673440171155",
@@ -658,12 +658,12 @@ const DAYS = [
         detail: "선택지 ③: 중산 지하에 숨어있는 비밀 아지트 느낌의 바이닐 레코드 바. 숙소 복귀가 가장 편해요."
       },
       {
-        num: 14, cat: "move", time: "23:30", title: "숙소 복귀 (Guide Hotel)",
+        num: 14, cat: "move", time: "23:30", title: "숙소 복귀 (시먼 에어라인 호텔)",
         sub: "LP바에서 택시 10~15분 또는 MRT",
         transit: "택시 약 NT$120~180",
         cost: "—",
-        lat: 25.052001, lng: 121.513830,
-        url: "https://maps.google.com/?cid=15143650474084638718",
+        lat: 25.043161, lng: 121.5080755,
+        url: "https://maps.google.com/?cid=15753982628920106011",
         detail: "이브 밤 마무리 후 숙소 복귀."
       }
     ]
@@ -680,7 +680,7 @@ const DAYS = [
       {
         num: 1, cat: "food", time: "08:40", title: "永樂米苔目 (용러 미타이무 아침)",
         sub: "매일 07:00–15:00 · 50년 노포 쌀국수",
-        transit: "숙소에서 도보 11분",
+        transit: "숙소에서 도보 20분 · 택시 6분",
         cost: "2인 NT$220",
         lat: 25.057390, lng: 121.510683,
         url: "https://maps.google.com/?cid=16563392064532619916",
@@ -750,12 +750,12 @@ const DAYS = [
         detail: "三杯雞(간장·참기름·바질 볶음닭) 180 + 바지락볶음 200 + 공심채볶음 100 + 볶음면 100 + 타이완비어 2병."
       },
       {
-        num: 9, cat: "move", time: "22:30", title: "숙소 복귀 (Guide Hotel)",
-        sub: "쑹장난징역 → 베이먼역 MRT 12분 (또는 택시 8분)",
+        num: 9, cat: "move", time: "22:30", title: "숙소 복귀 (시먼 에어라인 호텔)",
+        sub: "쑹장난징역 → 시먼역 MRT 약 12분 (또는 택시 8분)",
         transit: "MRT NT$20/인",
         cost: "—",
-        lat: 25.052001, lng: 121.513830,
-        url: "https://maps.google.com/?cid=15143650474084638718",
+        lat: 25.043161, lng: 121.5080755,
+        url: "https://maps.google.com/?cid=15753982628920106011",
         detail: "크리스마스 일정 마무리 후 숙소 복귀."
       }
     ]
@@ -772,7 +772,7 @@ const DAYS = [
       {
         num: 1, cat: "food", time: "09:00", title: "一甲子餐飲 (이갑자손음 · 빕구르망)",
         sub: "토 09:00–14:00 · 동파육 버거(과바오)·덮밥",
-        transit: "체크아웃·짐 보관 후 택시 8분",
+        transit: "체크아웃·짐 보관 후 도보 9분 (또는 택시 4분)",
         cost: "2인 NT$220",
         lat: 25.040402, lng: 121.502171,
         url: "https://maps.google.com/?cid=10325707353587816424",
@@ -790,7 +790,7 @@ const DAYS = [
       {
         num: 3, cat: "food", time: "11:00", title: "桃源街老王記牛肉麵",
         sub: "토 11:00–15:00 · 70년 노포 우육면",
-        transit: "숙소에서 도보 12분",
+        transit: "숙소에서 도보 4분",
         cost: "2인 NT$500",
         lat: 25.041667, lng: 121.510556,
         url: "https://maps.google.com/?cid=5118901231431506205",
@@ -802,8 +802,8 @@ const DAYS = [
         transit: "공항철도 직통 39분 · NT$160/인",
         cost: "2인 NT$320",
         lat: 25.047800, lng: 121.517000,
-        url: "https://maps.google.com/?cid=15143650474084638718",
-        detail: "연휴 둘째 날이라 공항이 붐빌 수 있으니 15:00 출발 시간 엄수!"
+        url: "https://maps.google.com/?q=台北車站",
+        detail: "시먼역 → 타이베이역 MRT 1정거장 후 A1 공항철도. 연휴 둘째 날이라 공항이 붐빌 수 있으니 15:00 출발 시간 엄수!"
       }
     ]
   }
@@ -814,7 +814,7 @@ const CHECKLIST = [
   { id: "chk_thsr", title: "12/23(수) 타이중 TRA 왕복 열차 (결제 완료 · 역/앱 수령)", sub: "가는 편 131(10:00→11:49) · 오는 편 168(20:21→22:23)" },
   { id: "chk_celavi", title: "12/24(목) 이브 LP바 골라 가기 (3곳 중 택1)", sub: "Quest(융캉제·선착순) · Double Check(동구) · Rare Pleasure(중산)" },
   { id: "chk_dimdimsum", title: "12/24(목) 17:20 딤딤섬 微風信義店 대기 걸기", sub: "LINE 候位(온라인 대기) 또는 현장 번호표 · 식사 90분 제한" },
-  { id: "chk_hotel", title: "Guide Hotel 결제 완료 (₩479,066)", sub: "12/17 네이버페이 결제 · 체크인 시 조용한 층 요청" },
+  { id: "chk_hotel", title: "시먼 에어라인 호텔 결제 완료 (₩454,544)", sub: "12/22 결제 · 체크인 시 조용한 고층 객실 요청" },
   { id: "chk_cash", title: "대만 달러 환전 (1인 약 NT$3,000)", sub: "야시장·아침 노포는 현금 필수, 까르푸/백화점 카드" },
   { id: "chk_rain", title: "접이식 우산 & 방수 신발 + 얇은 겉옷", sub: "12/24 오전·12/25 오후~저녁·12/26 이슬비 예보 · 12/26 12~14°C 쌀쌀" }
 ];
@@ -1100,19 +1100,19 @@ function renderBudget() {
           <tbody>
             <tr><td>항공권</td><td>진에어 + 스쿠트 (결제완료)</td><td>1,051,400원</td></tr>
             <tr><td>여행자보험</td><td>카카오페이손보 2인</td><td>36,370원</td></tr>
-            <tr><td>숙소 4박</td><td>Guide Hotel (12/17 네이버페이 결제)</td><td>479,066원</td></tr>
+            <tr><td>숙소 4박</td><td>시먼 에어라인 호텔 (12/22 결제)</td><td>454,544원</td></tr>
             <tr><td>현지 교통</td><td>공항철도·MRT·THSR·TRA·택시</td><td>약 239,900원</td></tr>
             <tr><td>식비·카페</td><td>야시장·식당·로컬아침 3곳 포함</td><td>약 336,000원</td></tr>
             <tr><td>술 3회</td><td>Taihu·33구 열차오·이브 LP바</td><td>약 98,000원</td></tr>
-            <tr class="total"><td colspan="2">2인 필수 합계 (쇼핑 별도)</td><td>약 224만 원</td></tr>
+            <tr class="total"><td colspan="2">2인 필수 합계 (쇼핑 별도)</td><td>약 222만 원</td></tr>
           </tbody>
         </table>
         <p style="font-size:12px;color:var(--text-sub);margin:10px 0 0;">
           • 12/24(목) 저녁은 딘타이펑·101 전망대(2인 NT$1,200 ≈ 4.9만 원) 대신 <strong>딤딤섬(2인 NT$1,000~1,100) → 성품생활 송옌(입장 무료)</strong>으로 바뀌었어요. 전망대 입장료는 예산표에 따로 잡혀 있지 않아 위 합계 표기는 그대로예요.<br>
           • 12/23(수)은 오전 10:00 TRA 131호로 타이중 11:49 도착, TFAM 전시는 일정에서 제외했어요. 변경 차액은 0원.<br>
-          • 숙소는 12/17 네이버페이로 <strong>₩479,066 결제 완료</strong>(기존 견적 458,000원 대신 실제 결제액 반영)<br>
-          • 쇼핑·기념품(NT$3,000~6,000 / 12~24만 원) 포함 시 총 <strong>236만~248만 원대</strong> 예상<br>
-          • 12/20(일) 기준 최신 일정·날씨 반영
+          • 숙소는 12/22 시먼 에어라인 호텔로 새로 예약해 <strong>₩454,544 결제 완료</strong><br>
+          • 쇼핑·기념품(NT$3,000~6,000 / 12~24만 원) 포함 시 총 <strong>234만~246만 원대</strong> 예상<br>
+          • 12/22(화) 기준 최신 일정·숙소·날씨 반영
         </p>
       </section>
     </div>
